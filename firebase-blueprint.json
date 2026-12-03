@@ -1,0 +1,150 @@
+{
+  "entities": {
+    "WebProject": {
+      "title": "WebProject",
+      "description": "A user-authored Web2APK wrapper configuration for converting a website or web app into an Android WebView project.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "appName": {
+          "type": "string",
+          "description": "Android launcher display name (1 to 30 characters)."
+        },
+        "packageName": {
+          "type": "string",
+          "description": "Android applicationId package identifier (e.g., com.web2apk.app)."
+        },
+        "websiteUrl": {
+          "type": "string",
+          "description": "Target HTTPS/HTTP URL loaded in the Android WebView."
+        },
+        "description": {
+          "type": "string",
+          "description": "Short project summary or website meta description."
+        },
+        "versionName": {
+          "type": "string",
+          "description": "Semantic app version string (e.g., 1.0.0)."
+        },
+        "versionCode": {
+          "type": "integer",
+          "description": "Integer Android versionCode."
+        },
+        "primaryColorHex": {
+          "type": "string",
+          "description": "Hex color code for app theme and status bar (#RRGGBB)."
+        },
+        "chromeMode": {
+          "type": "string",
+          "enum": ["FULLSCREEN", "TOP_BAR", "BOTTOM_NAV"],
+          "description": "Navigation chrome style around the WebView."
+        },
+        "orientationMode": {
+          "type": "string",
+          "enum": ["AUTO", "PORTRAIT", "LANDSCAPE"],
+          "description": "Screen orientation constraint."
+        },
+        "userAgentMode": {
+          "type": "string",
+          "enum": ["MOBILE", "DESKTOP", "CUSTOM"],
+          "description": "WebView User-Agent preset."
+        },
+        "customUserAgent": {
+          "type": "string",
+          "description": "Custom User-Agent header when userAgentMode is CUSTOM."
+        },
+        "jsEnabled": {
+          "type": "boolean",
+          "description": "Whether JavaScript execution is enabled in WebView."
+        },
+        "domStorageEnabled": {
+          "type": "boolean",
+          "description": "Whether HTML5 DOM storage is enabled."
+        },
+        "pullToRefreshEnabled": {
+          "type": "boolean",
+          "description": "Whether swipe-to-refresh is enabled."
+        },
+        "showProgressBar": {
+          "type": "boolean",
+          "description": "Whether a top loading progress indicator is shown."
+        },
+        "zoomControlsEnabled": {
+          "type": "boolean",
+          "description": "Whether pinch-to-zoom controls are enabled."
+        },
+        "openExternalInBrowser": {
+          "type": "boolean",
+          "description": "Whether third-party domain links launch in external browser."
+        },
+        "customCss": {
+          "type": "string",
+          "description": "Custom CSS injected after page load."
+        },
+        "customJs": {
+          "type": "string",
+          "description": "Custom JavaScript injected after page load."
+        },
+        "offlineHtml": {
+          "type": "string",
+          "description": "Custom fallback HTML shown when offline."
+        },
+        "faviconUrl": {
+          "type": "string",
+          "description": "Optional discovered website favicon URL (omitted when absent)."
+        },
+        "permissions": {
+          "type": "array",
+          "description": "Bounded list of Android manifest permissions (1 to 10 entries)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "appName",
+        "packageName",
+        "websiteUrl",
+        "description",
+        "versionName",
+        "versionCode",
+        "primaryColorHex",
+        "chromeMode",
+        "orientationMode",
+        "userAgentMode",
+        "customUserAgent",
+        "jsEnabled",
+        "domStorageEnabled",
+        "pullToRefreshEnabled",
+        "showProgressBar",
+        "zoomControlsEnabled",
+        "openExternalInBrowser",
+        "customCss",
+        "customJs",
+        "offlineHtml",
+        "permissions",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/projects/{projectId}": {
+      "schema": {
+        "$ref": "#/entities/WebProject"
+      },
+      "description": "User-owned Web2APK project configurations isolated under each authenticated user's UID."
+    }
+  }
+}

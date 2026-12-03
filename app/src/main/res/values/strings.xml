@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Web2APK</string>
+    <string name="tagline_studio">Website to Native Android Wrapper Studio</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="nav_projects">Projects</string>
+    <string name="nav_studio">Studio</string>
+    <string name="nav_preview">Preview</string>
+    <string name="nav_export">Export</string>
+    <string name="action_inspect_url">Inspect Site</string>
+    <string name="action_save_project">Save Project</string>
+    <string name="action_export_zip">Export ZIP</string>
+    <string name="action_share_zip">Share ZIP</string>
+</resources>
